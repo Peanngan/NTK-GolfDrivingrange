@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#2D5A3C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ณฐกร เรนจ์" />
+  <title>ณฐกร ไดร์ฟวิ่งเรนจ์ - ระบบจองคิว</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%232D5A3C'/%3E%3Ccircle cx='64' cy='96' r='34' fill='%234A8B5C'/%3E%3Cline x1='58' y1='26' x2='58' y2='90' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round'/%3E%3Cpolygon points='58,28 94,40 58,52' fill='%23EAB308'/%3E%3Ccircle cx='78' cy='86' r='8' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%232D5A3C'/%3E%3Ccircle cx='64' cy='96' r='34' fill='%234A8B5C'/%3E%3Cline x1='58' y1='26' x2='58' y2='90' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round'/%3E%3Cpolygon points='58,28 94,40 58,52' fill='%23EAB308'/%3E%3Ccircle cx='78' cy='86' r='8' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #F5F7F4;
+      --bg-card: #FFFFFF;
+      --border-soft: #E2E8DF;
+      --golf-dark: #234730;
+      --golf-primary: #2D5A3C;
+      --golf-light: #4A8B5C;
+      --golf-tint: #EEF5F0;
+      --sand-accent: #C7A46B;
+      --text-main: #1F2922;
+      --text-muted: #647469;
+
+      --status-free-bg: #ECFDF5;
+      --status-free-border: #A7F3D0;
+      --status-free-text: #047857;
+
+      --status-booked-bg: #FFFBEB;
+      --status-booked-border: #FDE68A;
+      --status-booked-text: #B45309;
+
+      --status-active-bg: #FEF2F2;
+      --status-active-border: #FECACA;
+      --status-active-text: #B91C1C;
+
+      --shadow-sm: 0 2px 6px rgba(35, 71, 48, 0.05);
+      --shadow-md: 0 6px 18px rgba(35, 71, 48, 0.09);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.4;
+      min-height: 100vh;
+      padding-bottom: 50px;
+    }
+
+    .one-line {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--golf-dark) 0%, var(--golf-primary) 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 3px 12px rgba(35, 71, 48, 0.16);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 9px; }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 1rem; font-weight: 600; white-space: nowrap; }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.88);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .pill-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .pill-btn.phone-pill {
+      background: #FFFFFF;
+      color: var(--golf-dark);
+      border-color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .logout-btn {
+      background: #DC2626;
+      border: 1px solid #FCA5A5;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+    .logout-btn:hover { background: #B91C1C; }
+
+    .mode-bar {
+      border-bottom: 1px solid var(--border-soft);
+      padding: 6px 14px;
+      font-size: 0.78rem;
+    }
+
+    .mode-bar.is-customer { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+    .mode-bar.is-staff { background: #FEF3C7; color: #78350F; border-color: #FCD34D; }
+    .mode-bar.is-preview { background: #EFF6FF; color: #1E40AF; border-color: #BFDBFE; }
+
+    .mode-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-status-text {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .mode-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .mode-switch-btn {
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid currentColor;
+      background: rgba(255, 255, 255, 0.7);
+      color: inherit;
+      white-space: nowrap;
+    }
+
+    .alert-strip {
+      max-width: 1280px;
+      margin: 10px auto 0;
+      padding: 0 14px;
+      display: none;
+    }
+    .alert-strip.show { display: block; }
+
+    .alert-box {
+      background: #FFF7ED;
+      border: 1px solid #FDBA74;
+      border-left: 5px solid #EA580C;
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .alert-box-title { font-size: 0.82rem; font-weight: 600; color: #9A3412; }
+    .alert-box-list { font-size: 0.76rem; color: #7C2D12; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 14px;
+    }
+
+    .promo-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .promo-mini {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px 11px;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.73rem;
+    }
+
+    .promo-mini-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--golf-dark);
+      margin-bottom: 5px;
+      white-space: nowrap;
+    }
+
+    .promo-mini-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .promo-chip {
+      background: #FAFBF9;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 3px 8px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .promo-chip.is-now {
+      background: #ECFDF5;
+      border-color: #A7F3D0;
+      color: #065F46;
+      font-weight: 600;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn.active {
+      background: var(--golf-primary);
+      border-color: var(--golf-primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .tab-badge {
+      background: rgba(0,0,0,0.1);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+    }
+    .tab-btn.active .tab-badge { background: rgba(255,255,255,0.22); }
+
+    .toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-free { background: #10B981; }
+    .dot-booked { background: #F59E0B; }
+    .dot-active { background: #EF4444; }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border-soft);
+      background: #FAFBF9;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-pill.active {
+      background: var(--golf-tint);
+      border-color: var(--golf-light);
+      color: var(--golf-dark);
+      font-weight: 600;
+    }
+
+    .floor-section { margin-bottom: 14px; }
+
+    .floor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      padding: 0 2px;
+    }
+
+    .floor-title { font-size: 0.9rem; font-weight: 600; color: var(--golf-dark); white-space: nowrap; }
+    .floor-count { font-size: 0.74rem; color: var(--text-muted); white-space: nowrap; }
+
+    .bay-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .bay-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (min-width: 960px) {
+      .bay-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    .bay-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 86px;
+      min-width: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bay-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .bay-card.status-free { background: var(--status-free-bg); border-color: var(--status-free-border); }
+    .bay-card.status-booked { background: var(--status-booked-bg); border-color: var(--status-booked-border); }
+    .bay-card.status-active { background: var(--status-active-bg); border-color: var(--status-active-border); }
+    .bay-card.is-mine { box-shadow: 0 0 0 2px var(--golf-primary), var(--shadow-sm); }
+
+    .bay-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .bay-num { font-size: 0.88rem; font-weight: 700; color: var(--text-main); white-space: nowrap; }
+
+    .status-tag {
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-free .status-tag { background: #D1FAE5; color: var(--status-free-text); }
+    .status-booked .status-tag { background: #FEF3C7; color: var(--status-booked-text); }
+    .status-active .status-tag { background: #FEE2E2; color: var(--status-active-text); }
+
+    .bay-body { font-size: 0.72rem; color: var(--text-muted); line-height: 1.35; min-width: 0; }
+    .bay-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bay-highlight { font-weight: 600; color: var(--text-main); font-size: 0.75rem; }
+
+    .bay-foot {
+      margin-top: 5px;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      gap: 4px;
+    }
+
+    .mine-badge {
+      background: var(--golf-primary);
+      color: #fff;
+      font-size: 0.62rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .staff-badge {
+      background: #EFE7D8;
+      color: #6B4E23;
+      font-size: 0.64rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      display: inline-block;
+      margin-top: 2px;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .alert-mini {
+      background: #EA580C;
+      color: #fff;
+      font-size: 0.62rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 2px;
+      white-space: nowrap;
+    }
+
+    .sim-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 768px) { .sim-grid { grid-template-columns: repeat(5, 1fr); gap: 10px; } }
+    .sim-card { min-height: 98px; padding: 10px; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background: var(--golf-primary); color: #fff; }
+    .btn-primary:hover { background: var(--golf-dark); }
+    .btn-secondary { background: #EDF2EC; color: var(--golf-dark); }
+    .btn-danger { background: #FEE2E2; color: #B91C1C; }
+    .btn-sm { font-size: 0.74rem; padding: 5px 10px; border-radius: 8px; }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .queue-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .queue-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #FAFBF9;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .empty-state { text-align: center; padding: 26px 14px; color: var(--text-muted); font-size: 0.82rem; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label { font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; }
+    .stat-value { font-size: 1.15rem; font-weight: 700; color: var(--golf-dark); margin-top: 2px; white-space: nowrap; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-soft); white-space: nowrap; }
+    th { color: var(--text-muted); font-weight: 600; background: #FAFBF9; }
+
+    .record-scroll-wrap { overflow-x: auto; display: flex; flex-direction: column; gap: 6px; }
+    .record-line {
+      background: #FAFBF9;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      white-space: nowrap;
+      min-width: max-content;
+    }
+    .record-left { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+
+    .slot-picker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .staff-slot-btn {
+      border: 1.5px solid var(--border-soft);
+      background: #FAFBF9;
+      border-radius: 10px;
+      padding: 8px 6px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+    }
+    .staff-slot-btn.selected {
+      border-color: var(--golf-primary);
+      background: var(--golf-tint);
+      box-shadow: 0 0 0 2px rgba(45, 90, 60, 0.15);
+    }
+    .staff-slot-num { font-size: 0.78rem; font-weight: 700; color: var(--golf-dark); white-space: nowrap; }
+    .staff-slot-name { font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .contact-footer { max-width: 1280px; margin: 8px auto 0; padding: 0 14px; }
+    .contact-card {
+      background: var(--golf-tint);
+      border: 1px solid #CBE0D0;
+      border-radius: 12px;
+      padding: 9px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--golf-dark);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(19, 36, 25, 0.48);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+      padding: 18px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .modal-title { font-size: 1rem; font-weight: 600; color: var(--golf-dark); }
+    .close-btn { background: #F1F5F0; border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 1rem; cursor: pointer; color: var(--text-muted); }
+
+    .form-group { margin-bottom: 10px; }
+    .form-label { display: block; font-size: 0.78rem; font-weight: 500; margin-bottom: 4px; }
+    .form-control {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.88rem;
+      padding: 9px 11px;
+      border: 1px solid #CFD9CC;
+      border-radius: 10px;
+      background: #fff;
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--golf-primary); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+    .chip-btn {
+      border: 1px solid var(--border-soft);
+      background: #F7FAF6;
+      color: var(--golf-dark);
+      font-family: inherit;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .calc-box { background: var(--golf-tint); border: 1px solid #CBE0D0; border-radius: 10px; padding: 10px; margin: 10px 0; font-size: 0.78rem; }
+    .calc-line { display: flex; justify-content: space-between; margin-bottom: 3px; white-space: nowrap; gap: 8px; }
+    .calc-total { display: flex; justify-content: space-between; margin-top: 5px; padding-top: 5px; border-top: 1px dashed #A8C7B0; font-weight: 700; font-size: 0.9rem; color: var(--golf-dark); }
+
+    .modal-footer { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
+
+    .error-msg {
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .error-msg.show { display: block; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1F2922;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+
+    .guide-step {
+      background: #FAFBF9;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">⛳</div>
+        <div>
+          <div class="brand-title">ณฐกร ไดร์ฟวิ่งเรนจ์</div>
+          <div class="brand-sub">
+            <span id="liveClock">--:-- น.</span>
+            <span>•</span>
+            <span id="livePromoStatus">ตรวจสอบโปรโมชั่น</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a href="tel:0884269260" class="pill-btn phone-pill">📞 088 426 9260</a>
+        <button type="button" class="pill-btn" onclick="openModal('guideModal')">📱 เพิ่มไอคอน</button>
+        <button type="button" class="pill-btn" id="staffLoginBtn" onclick="openStaffLoginModal()">🔐 เข้าสู่ระบบพนักงาน</button>
+        <button type="button" class="logout-btn hidden" id="staffLogoutBtn" onclick="logoutStaffNow()">🚪 ออกจากระบบ</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mode-bar is-customer" id="modeBar">
+    <div class="mode-bar-inner">
+      <div class="mode-status-text" id="modeStatusText">🟢 กำลังใช้งาน: โหมดลูกค้า</div>
+      <div class="mode-actions" id="modeActions"></div>
+    </div>
+  </div>
+
+  <div class="alert-strip" id="alertStrip">
+    <div class="alert-box">
+      <div>
+        <div class="alert-box-title">🔔 แจ้งเตือนคิวและเวลาใช้งาน</div>
+        <div class="alert-box-list" id="alertListText"></div>
+      </div>
+      <button type="button" class="btn btn-sm btn-secondary" onclick="dismissAlertSound()">รับทราบ</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="promo-strip">
+      <div class="promo-mini">
+        <div class="promo-mini-head">
+          <span>🏌️ โปรโมชั่นถาด (เลน 1-26)</span>
+          <span>ปกติ 35 บ./ถาด</span>
+        </div>
+        <div class="promo-mini-items">
+          <span class="promo-chip" id="promoTray1Row">09.00-12.00 : 105 บ. 3 ฟรี 1</span>
+          <span class="promo-chip" id="promoTray2Row">12.01-21.00 : 100 บ. 3 ถาด</span>
+        </div>
+      </div>
+      <div class="promo-mini">
+        <div class="promo-mini-head">
+          <span>🖥️ โปรโมชั่นห้องซิม (10 สล็อท)</span>
+          <span>ระบุเวลา + ชม.</span>
+        </div>
+        <div class="promo-mini-items">
+          <span class="promo-chip" id="promoSim1Row">09.00-13.00 : 200 บ./ชม.</span>
+          <span class="promo-chip" id="promoSim2Row">13.01-20.00 : 350 บ./ชม.</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="nav-tabs">
+      <button type="button" class="tab-btn active" data-tab="bays" onclick="switchTab('bays')">
+        ⛳ เลนไดร์ฟ (26) <span class="tab-badge" id="tabBayFreeCount">ว่าง 26</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="simulator" onclick="switchTab('simulator')">
+        🖥️ ห้องซิม (10) <span class="tab-badge" id="tabSimFreeCount">ว่าง 10</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="myqueue" onclick="switchTab('myqueue')">
+        🔔 คิวของฉัน <span class="tab-badge" id="tabMyCount">0</span>
+      </button>
+      <button type="button" class="tab-btn hidden" id="staffSummaryTab" data-tab="summary" onclick="switchTab('summary')">
+        📊 สถิติ & บันทึกการคีย์พนักงาน
+      </button>
+    </nav>
+
+    <section id="view-bays">
+      <div class="toolbar">
+        <div class="filter-group">
+          <button type="button" class="filter-pill active" data-floor="all" onclick="setFloorFilter('all', this)">ทุกชั้น (1-26)</button>
+          <button type="button" class="filter-pill" data-floor="1" onclick="setFloorFilter('1', this)">ชั้นล่าง (1-16)</button>
+          <button type="button" class="filter-pill" data-floor="2" onclick="setFloorFilter('2', this)">ชั้นบน (17-26)</button>
+        </div>
+
+        <div class="filter-group">
+          <div class="legend" style="margin-right:4px;">
+            <span class="legend-item"><span class="dot dot-free"></span>ว่าง</span>
+            <span class="legend-item"><span class="dot dot-booked"></span>จอง</span>
+            <span class="legend-item"><span class="dot dot-active"></span>ใช้งาน</span>
+          </div>
+          <button type="button" class="filter-pill active" data-status="all" onclick="setBayFilter('all', this)">ทั้งหมด</button>
+          <button type="button" class="filter-pill" data-status="free" onclick="setBayFilter('free', this)">ว่าง</button>
+          <button type="button" class="filter-pill" data-status="booked" onclick="setBayFilter('booked', this)">จอง</button>
+          <button type="button" class="filter-pill" data-status="active" onclick="setBayFilter('active', this)">ใช้งาน</button>
+        </div>
+      </div>
+
+      <div class="floor-section" id="floor1Section">
+        <div class="floor-header">
+          <div class="floor-title">🌿 ชั้นล่าง (เลน 1 - 16)</div>
+          <div class="floor-count" id="floor1Count"></div>
+        </div>
+        <div class="bay-grid" id="floor1Grid"></div>
+      </div>
+
+      <div class="floor-section" id="floor2Section">
+        <div class="floor-header">
+          <div class="floor-title">🌤️ ชั้นบน (เลน 17 - 26)</div>
+          <div class="floor-count" id="floor2Count"></div>
+        </div>
+        <div class="bay-grid" id="floor2Grid"></div>
+      </div>
+    </section>
+
+    <section id="view-simulator" class="hidden">
+      <div class="toolbar">
+        <div class="legend">
+          <span class="legend-item"><span class="dot dot-free"></span>ว่าง</span>
+          <span class="legend-item"><span class="dot dot-booked"></span>จองแล้ว</span>
+          <span class="legend-item"><span class="dot dot-active"></span>กำลังใช้งาน</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openSimModal(null)">+ จองห้องซิมูเลเตอร์</button>
+      </div>
+      <div class="sim-grid" id="simGrid"></div>
+    </section>
+
+    <section id="view-myqueue" class="hidden">
+      <div class="panel">
+        <div style="margin-bottom:10px;">
+          <h3 style="font-size:0.96rem; color:var(--golf-dark);">🔔 คิวของฉัน</h3>
+          <p style="font-size:0.76rem; color:var(--text-muted);">
+            แสดงเฉพาะคิวของคุณ สามารถยกเลิกคิวของตัวเองได้ • สอบถามโทร <a href="tel:0884269260" style="color:var(--golf-primary); font-weight:600;">088 426 9260</a>
+          </p>
+        </div>
+        <div id="myQueueList" class="queue-list"></div>
+      </div>
+    </section>
+
+    <section id="view-summary" class="hidden">
+      <div class="panel" id="activeStaffBanner" style="background:var(--golf-tint); border-color:#CBE0D0;"></div>
+      <div class="stats-row" id="summaryStatsRow"></div>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <h3 style="font-size:0.95rem; color:var(--golf-dark);">👥 สถิติการคีย์รายการแยกตามพนักงาน (นับ 1 คีย์ / 1 การใช้งานเลนหรือห้องซิม)</h3>
+            <p style="font-size:0.74rem; color:var(--text-muted);" id="summaryDateLabel"></p>
+          </div>
+          <button type="button" class="btn btn-sm btn-danger" onclick="openClearCompletedModal()">ล้างคิวที่เสร็จสิ้นแล้ว</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>สล็อท / ชื่อพนักงาน</th>
+                <th>คีย์เลน (ครั้ง)</th>
+                <th>คีย์ซิม (ครั้ง)</th>
+                <th>รวมคีย์ (ครั้ง)</th>
+                <th>ถาดรวม</th>
+                <th>ซิมรวม (ชม.)</th>
+                <th>ยอดเงิน (บาท)</th>
+              </tr>
+            </thead>
+            <tbody id="staffSummaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="font-size:0.95rem; color:var(--golf-dark);">📝 บันทึกการคีย์ของแต่ละคน (คีย์รายการอะไรไว้บ้าง)</h3>
+          <select class="form-control" id="staffPersonFilter" style="width:auto; padding:5px 10px; font-size:0.78rem;" onchange="renderStaffSummary()">
+            <option value="all">ดูทุกคนวันนี้</option>
+          </select>
+        </div>
+        <div class="record-scroll-wrap" id="staffKeyedItemsList"></div>
+      </div>
+
+      <div class="panel">
+        <h3 style="font-size:0.95rem; color:var(--golf-dark); margin-bottom:8px;">📋 ตารางคิวทั้งหมดวันนี้</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>จุดบริการ</th>
+                <th>เวลา</th>
+                <th>ลูกค้า</th>
+                <th>เบอร์โทร</th>
+                <th>รายละเอียด</th>
+                <th>ราคา</th>
+                <th>สถานะ</th>
+                <th>ผู้คีย์/ผู้ดูแล</th>
+                <th>จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="allBookingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="contact-footer">
+    <div class="contact-card">
+      <div class="one-line"><strong>⛳ ณฐกร ไดร์ฟวิ่งเรนจ์</strong> • สอบถามคิวและโปรโมชั่น</div>
+      <a href="tel:0884269260" class="btn btn-primary btn-sm">📞 โทร 088 426 9260</a>
+    </div>
+  </div>
+
+  <!-- MODAL 1: BOOK BAY -->
+  <div class="modal-backdrop" id="bayModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="bayModalTitle">จองเลนไดร์ฟ</div>
+        <button type="button" class="close-btn" onclick="closeModal('bayModal')">✕</button>
+      </div>
+      <div class="error-msg" id="bayError"></div>
+      <form onsubmit="submitBayBooking(event)">
+        <input type="hidden" id="bayNumberInput" />
+        <div class="form-group">
+          <label class="form-label">ชื่อลูกค้า *</label>
+          <input type="text" class="form-control" id="bayCustName" placeholder="กรอกชื่อเล่นหรือชื่อจริง" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">เบอร์โทรศัพท์ *</label>
+          <input type="tel" class="form-control" id="bayCustPhone" placeholder="เช่น 0812345678" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">เวลาเข้าจอง (กัน 1 ชม.) *</label>
+            <input type="time" class="form-control" id="bayStartTime" required oninput="updateBayCalc()" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">เวลาเลิก (+1 ชม.)</label>
+            <input type="text" class="form-control" id="bayEndTimePreview" readonly style="background:#F5F7F4; font-weight:600;" />
+          </div>
+        </div>
+        <div class="quick-chips" style="margin-top:-4px; margin-bottom:10px;">
+          <button type="button" class="chip-btn" onclick="setQuickTime('bayStartTime', 0, updateBayCalc)">ตอนนี้</button>
+          <button type="button" class="chip-btn" onclick="setQuickTime('bayStartTime', 15, updateBayCalc)">+15 นาที</button>
+          <button type="button" class="chip-btn" onclick="setQuickTime('bayStartTime', 30, updateBayCalc)">+30 นาที</button>
+          <button type="button" class="chip-btn" onclick="setQuickTime('bayStartTime', 60, updateBayCalc)">+1 ชม.</button>
+        </div>
+        <div class="form-group">
+          <label class="form-label">จำนวนถาดที่ซื้อ (ปกติถาดละ 35 บาท) *</label>
+          <input type="number" class="form-control" id="bayTrays" min="1" max="50" value="3" required oninput="updateBayCalc()" />
+          <div class="quick-chips">
+            <button type="button" class="chip-btn" onclick="setTrays(1)">1 ถาด</button>
+            <button type="button" class="chip-btn" onclick="setTrays(2)">2 ถาด</button>
+            <button type="button" class="chip-btn" onclick="setTrays(3)">3 ถาด (เข้าโปร)</button>
+            <button type="button" class="chip-btn" onclick="setTrays(6)">6 ถาด</button>
+          </div>
+        </div>
+        <div class="calc-box" id="bayCalcBox"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('bayModal')">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">ยืนยันจองเลน</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: BOOK SIMULATOR -->
+  <div class="modal-backdrop" id="simModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">🖥️ จองห้องซิมูเลเตอร์</div>
+        <button type="button" class="close-btn" onclick="closeModal('simModal')">✕</button>
+      </div>
+      <div class="error-msg" id="simError"></div>
+      <form onsubmit="submitSimBooking(event)">
+        <div class="form-group">
+          <label class="form-label">เลือกสล็อท (สูงสุด 10 สล็อท) *</label>
+          <select class="form-control" id="simSlotSelect" required></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ชื่อลูกค้า *</label>
+          <input type="text" class="form-control" id="simCustName" placeholder="กรอกชื่อเล่นหรือชื่อจริง" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">เบอร์โทรศัพท์ *</label>
+          <input type="tel" class="form-control" id="simCustPhone" placeholder="เช่น 0812345678" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">เวลาจอง *</label>
+            <input type="time" class="form-control" id="simStartTime" required oninput="updateSimCalc()" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">จำนวนชั่วโมง *</label>
+            <select class="form-control" id="simHours" onchange="updateSimCalc()">
+              <option value="1">1 ชั่วโมง</option>
+              <option value="2">2 ชั่วโมง</option>
+              <option value="3">3 ชั่วโมง</option>
+              <option value="4">4 ชั่วโมง</option>
+              <option value="5">5 ชั่วโมง</option>
+              <option value="6">6 ชั่วโมง</option>
+            </select>
+          </div>
+        </div>
+        <div class="quick-chips" style="margin-top:-4px; margin-bottom:10px;">
+          <button type="button" class="chip-btn" onclick="setQuickTime('simStartTime', 0, updateSimCalc)">ตอนนี้</button>
+          <button type="button" class="chip-btn" onclick="setQuickTime('simStartTime', 30, updateSimCalc)">+30 นาที</button>
+          <button type="button" class="chip-btn" onclick="setQuickTime('simStartTime', 60, updateSimCalc)">+1 ชม.</button>
+        </div>
+        <div class="form-group">
+          <label class="form-label">เวลาเลิกเล่น (แสดงอัตโนมัติ)</label>
+          <input type="text" class="form-control" id="simEndTimePreview" readonly style="background:#EEF5F0; font-weight:700; color:var(--golf-dark);" />
+        </div>
+        <div class="calc-box" id="simCalcBox"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('simModal')">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">ยืนยันจองห้องซิม</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: DETAIL / PRIVACY / CANCEL OWN -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="detailModalTitle">รายละเอียดคิว</div>
+        <button type="button" class="close-btn" onclick="closeModal('detailModal')">✕</button>
+      </div>
+      <div id="detailModalBody" style="font-size:0.86rem;"></div>
+      <div class="modal-footer" id="detailModalFooter"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: STAFF LOGIN -->
+  <div class="modal-backdrop" id="staffLoginModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">🔐 เข้าสู่ระบบพนักงาน</div>
+        <button type="button" class="close-btn" onclick="closeModal('staffLoginModal')">✕</button>
+      </div>
+      <div class="error-msg" id="staffLoginError"></div>
+      <form onsubmit="submitStaffLogin(event)">
+        <div class="form-group">
+          <label class="form-label">1. เลือกสล็อทพนักงาน *</label>
+          <div class="slot-picker-grid" id="staffSlotPicker"></div>
+          <input type="hidden" id="selectedStaffSlot" value="1" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">2. ชื่อพนักงาน *</label>
+          <input type="text" class="form-control" id="staffNameInput" placeholder="ระบุชื่อพนักงาน" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">3. รหัสผ่านพนักงาน *</label>
+          <input type="password" class="form-control" id="staffCodeInput" placeholder="กรอกรหัสพนักงาน" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('staffLoginModal')">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">ยืนยันเข้าสู่ระบบ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: STAFF EDIT -->
+  <div class="modal-backdrop" id="staffEditModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="editModalTitle">แก้ไขข้อมูลคิว</div>
+        <button type="button" class="close-btn" onclick="closeModal('staffEditModal')">✕</button>
+      </div>
+      <div class="error-msg" id="editError"></div>
+      <form onsubmit="submitStaffEdit(event)">
+        <input type="hidden" id="editBookingId" />
+        <input type="hidden" id="editBookingType" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">ชื่อลูกค้า *</label>
+            <input type="text" class="form-control" id="editCustName" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">เบอร์โทร *</label>
+            <input type="tel" class="form-control" id="editCustPhone" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">สถานะ</label>
+            <select class="form-control" id="editStatus">
+              <option value="booked">จองแล้ว</option>
+              <option value="active">กำลังใช้งาน</option>
+              <option value="completed">เสร็จสิ้น / คืนพื้นที่</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" id="editTargetLabel">หมายเลขเลน</label>
+            <select class="form-control" id="editTargetNum"></select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">เวลาเริ่ม</label>
+            <input type="time" class="form-control" id="editStartTime" required oninput="updateEditPreview()" />
+          </div>
+          <div class="form-group" id="editTraysGroup">
+            <label class="form-label">จำนวนถาด (ปรับหน้างานได้)</label>
+            <input type="number" class="form-control" id="editTrays" min="1" max="99" oninput="updateEditPreview()" />
+          </div>
+          <div class="form-group hidden" id="editHoursGroup">
+            <label class="form-label">จำนวนชั่วโมง</label>
+            <select class="form-control" id="editHours" onchange="updateEditPreview()">
+              <option value="1">1 ชั่วโมง</option>
+              <option value="2">2 ชั่วโมง</option>
+              <option value="3">3 ชั่วโมง</option>
+              <option value="4">4 ชั่วโมง</option>
+              <option value="5">5 ชั่วโมง</option>
+              <option value="6">6 ชั่วโมง</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">สล็อทพนักงานผู้ดูแล</label>
+            <select class="form-control" id="editStaffSlot"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">ชื่อพนักงานผู้ดูแล *</label>
+            <input type="text" class="form-control" id="editStaffOwner" required />
+          </div>
+        </div>
+
+        <div class="calc-box" id="editCalcBox"></div>
+
+        <div class="form-group" style="background:#FFFBEB; padding:9px; border-radius:10px; border:1px solid #FDE68A;">
+          <label class="form-label" style="color:#92400E;">🔒 ยืนยันรหัสพนักงาน *</label>
+          <input type="password" class="form-control" id="editVerifyCode" placeholder="กรอกรหัสพนักงานเพื่อยืนยัน" required />
+        </div>
+
+        <div class="modal-footer" style="justify-content:space-between;">
+          <button type="button" class="btn btn-danger btn-sm" id="deleteBookingBtn" onclick="deleteBookingAsStaff()">ลบคิวนี้</button>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('staffEditModal')">ยกเลิก</button>
+            <button type="submit" class="btn btn-primary btn-sm">บันทึกการแก้ไข</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 6: CLEAR COMPLETED -->
+  <div class="modal-backdrop" id="clearCompletedModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">🗑️ ล้างคิวที่เสร็จสิ้นแล้ว</div>
+        <button type="button" class="close-btn" onclick="closeModal('clearCompletedModal')">✕</button>
+      </div>
+      <div class="error-msg" id="clearError"></div>
+      <form onsubmit="submitClearCompleted(event)">
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
+          ลบเฉพาะคิวที่มีสถานะ <b>"เสร็จสิ้น"</b> ของวันนี้ออกจากตาราง
+        </p>
+        <div class="form-group">
+          <label class="form-label">ยืนยันรหัสพนักงาน *</label>
+          <input type="password" class="form-control" id="clearVerifyCode" placeholder="กรอกรหัสพนักงานเพื่อยืนยัน" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('clearCompletedModal')">ยกเลิก</button>
+          <button type="submit" class="btn btn-danger btn-sm">ยืนยันล้างรายการ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 7: MOBILE GUIDE -->
+  <div class="modal-backdrop" id="guideModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">📱 วิธีเพิ่มเป็นไอคอนบนมือถือ</div>
+        <button type="button" class="close-btn" onclick="closeModal('guideModal')">✕</button>
+      </div>
+      <div class="guide-step">
+        <strong>🍎 iPhone / iPad (Safari)</strong><br />
+        1. เปิดเว็บผ่าน <b>Safari</b> → กดปุ่ม <b>แชร์ (Share)</b><br />
+        2. กด <b>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</b> → กด <b>เพิ่ม</b>
+      </div>
+      <div class="guide-step">
+        <strong>🤖 Android (Chrome)</strong><br />
+        1. เปิดเว็บผ่าน <b>Chrome</b> → กดจุด 3 จุด <b>(⋮)</b> มุมขวาบน<br />
+        2. เลือก <b>"เพิ่มลงในหน้าจอหลัก"</b> → กด <b>เพิ่ม</b>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="closeModal('guideModal')">เข้าใจแล้ว</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STAFF_PASSCODE = "NTK2013";
+    const STORAGE_BOOKINGS = "ntk_golf_bookings_v3";
+    const STORAGE_MY_IDS = "ntk_golf_my_ids_v3";
+    const STORAGE_STAFF_SESSION = "ntk_golf_staff_session_v3";
+    const STORAGE_STAFF_SLOTS = "ntk_golf_staff_slots_v3";
+
+    const DEFAULT_STAFF_SLOTS = [
+      { slot: 1, name: "พนักงาน 1" },
+      { slot: 2, name: "พนักงาน 2" },
+      { slot: 3, name: "พนักงาน 3" },
+      { slot: 4, name: "พนักงาน 4" },
+      { slot: 5, name: "พนักงาน 5" },
+      { slot: 6, name: "พนักงาน 6" }
+    ];
+
+    let currentTab = "bays";
+    let bayFilter = "all";
+    let floorFilter = "all";
+    let soundMuted = false;
+    let lastAlertSignature = "";
+    let pendingCancelId = null;
+    let customerPreviewMode = false;
+
+    function getTodayDateStr() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    function getCurrentMinutes() {
+      const now = new Date();
+      return now.getHours() * 60 + now.getMinutes();
+    }
+
+    function timeToMinutes(hhmm) {
+      if (!hhmm || !hhmm.includes(":")) return 0;
+      const [h, m] = hhmm.split(":").map(Number);
+      return (h * 60) + m;
+    }
+
+    function minutesToTime(totalMins) {
+      const wrapped = ((totalMins % 1440) + 1440) % 1440;
+      return `${String(Math.floor(wrapped / 60)).padStart(2, "0")}:${String(wrapped % 60).padStart(2, "0")}`;
+    }
+
+    function getNowHHMM(offset = 0) {
+      return minutesToTime(getCurrentMinutes() + offset);
+    }
+
+    function setQuickTime(inputId, offset, cb) {
+      document.getElementById(inputId).value = getNowHHMM(offset);
+      if (cb) cb();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function loadBookings() {
+      try {
+        const d = JSON.parse(localStorage.getItem(STORAGE_BOOKINGS) || "[]");
+        return Array.isArray(d) ? d : [];
+      } catch { return []; }
+    }
+
+    function saveBookings(list) {
+      localStorage.setItem(STORAGE_BOOKINGS, JSON.stringify(list));
+    }
+
+    function loadMyIds() {
+      try {
+        const d = JSON.parse(localStorage.getItem(STORAGE_MY_IDS) || "[]");
+        return Array.isArray(d) ? d : [];
+      } catch { return []; }
+    }
+
+    function addMyBookingId(id) {
+      const ids = loadMyIds();
+      if (!ids.includes(id)) {
+        ids.push(id);
+        localStorage.setItem(STORAGE_MY_IDS, JSON.stringify(ids));
+      }
+    }
+
+    function loadStaffSlots() {
+      try {
+        const d = JSON.parse(localStorage.getItem(STORAGE_STAFF_SLOTS) || "null");
+        if (Array.isArray(d) && d.length === 6) return d;
+      } catch {}
+      return DEFAULT_STAFF_SLOTS.map(x => ({ ...x }));
+    }
+
+    function saveStaffSlotName(slotNum, name) {
+      const slots = loadStaffSlots();
+      const idx = slots.findIndex(s => s.slot === Number(slotNum));
+      if (idx !== -1) {
+        slots[idx].name = name;
+        localStorage.setItem(STORAGE_STAFF_SLOTS, JSON.stringify(slots));
+      }
+    }
+
+    function getStaffSession() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_STAFF_SESSION) || "null");
+      } catch { return null; }
+    }
+
+    function setStaffSession(session) {
+      if (session) localStorage.setItem(STORAGE_STAFF_SESSION, JSON.stringify(session));
+      else localStorage.removeItem(STORAGE_STAFF_SESSION);
+    }
+
+    function isStaffLoggedIn() {
+      const s = getStaffSession();
+      return Boolean(s && s.verified && s.name && s.slot);
+    }
+
+    function isEffectiveStaffView() {
+      return isStaffLoggedIn() && !customerPreviewMode;
+    }
+
+    function getCurrentSessionKeyedCount() {
+      const s = getStaffSession();
+      if (!s || !s.sessionId) return 0;
+      return getTodayBookings().filter(b => b.sessionId === s.sessionId).length;
+    }
+
+    function calculateTrayPricing(paidTrays, startHHMM) {
+      const trays = Math.max(1, parseInt(paidTrays, 10) || 1);
+      const mins = timeToMinutes(startHHMM);
+
+      if (mins >= 9 * 60 && mins <= 12 * 60) {
+        const freeTrays = Math.floor(trays / 3);
+        return {
+          promoName: "ช่วง 1 (09.00-12.00) : 105 บ. 3 ฟรี 1",
+          paidTrays: trays,
+          freeTrays,
+          totalReceived: trays + freeTrays,
+          price: trays * 35
+        };
+      }
+
+      if (mins >= 12 * 60 + 1 && mins <= 21 * 60) {
+        const sets = Math.floor(trays / 3);
+        const rem = trays % 3;
+        return {
+          promoName: "ช่วง 2 (12.01-21.00) : 100 บ. 3 ถาด",
+          paidTrays: trays,
+          freeTrays: 0,
+          totalReceived: trays,
+          price: (sets * 100) + (rem * 35)
+        };
+      }
+
+      return {
+        promoName: "ราคาปกติ (35 บ./ถาด)",
+        paidTrays: trays,
+        freeTrays: 0,
+        totalReceived: trays,
+        price: trays * 35
+      };
+    }
+
+    function calculateSimPricing(startHHMM, hours) {
+      const hrs = Math.max(1, parseInt(hours, 10) || 1);
+      const startMins = timeToMinutes(startHHMM);
+      let total = 0, p1 = 0, p2 = 0;
+
+      for (let i = 0; i < hrs; i++) {
+        const blockStart = startMins + (i * 60);
+        if (blockStart >= 9 * 60 && blockStart < 13 * 60) {
+          total += 200; p1++;
+        } else {
+          total += 350; p2++;
+        }
+      }
+
+      const desc = p1 > 0 && p2 > 0
+        ? `ช่วง 1 (${p1}ชม.×200) + ช่วง 2 (${p2}ชม.×350)`
+        : (p1 > 0 ? "ช่วง 1 (09.00-13.00) : 200 บ./ชม." : "ช่วง 2 (13.01-20.00) : 350 บ./ชม.");
+
+      return { hours: hrs, endTime: minutesToTime(startMins + hrs * 60), promoName: desc, price: total };
+    }
+
+    function getTodayBookings() {
+      const today = getTodayDateStr();
+      return loadBookings().filter(b => b.date === today);
+    }
+
+    function getBayCurrentBooking(bayNumber) {
+      const list = getTodayBookings()
+        .filter(b => b.type === "bay" && Number(b.targetNumber) === bayNumber && b.status !== "completed")
+        .sort((a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime));
+      return list.find(b => b.status === "active") || list[0] || null;
+    }
+
+    function getSimSlotCurrentBooking(slotNumber) {
+      const list = getTodayBookings()
+        .filter(b => b.type === "sim" && Number(b.targetNumber) === slotNumber && b.status !== "completed")
+        .sort((a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime));
+      return list.find(b => b.status === "active") || list[0] || null;
+    }
+
+    function hasTimeOverlap(type, targetNumber, startTime, endTime, excludeId = null) {
+      const s1 = timeToMinutes(startTime);
+      const e1 = timeToMinutes(endTime);
+      return getTodayBookings().some(b => {
+        if (b.id === excludeId || b.type !== type || Number(b.targetNumber) !== Number(targetNumber) || b.status === "completed") return false;
+        return s1 < timeToMinutes(b.endTime) && e1 > timeToMinutes(b.startTime);
+      });
+    }
+
+    function getBookingAlertState(b) {
+      if (b.status === "completed") return null;
+      const nowMins = getCurrentMinutes();
+      if (b.status === "booked") {
+        const diff = timeToMinutes(b.startTime) - nowMins;
+        if (diff <= 15 && diff >= -10) return diff > 0 ? `อีก ${diff} น.` : `ถึงคิวแล้ว`;
+      }
+      if (b.status === "active") {
+        const diff = timeToMinutes(b.endTime) - nowMins;
+        if (diff <= 10 && diff >= -15) return diff > 0 ? `เหลือ ${diff} น.` : `ครบเวลา`;
+      }
+      return null;
+    }
+
+    function playNotificationChime() {
+      if (soundMuted) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.36);
+      } catch {}
+    }
+
+    function dismissAlertSound() {
+      soundMuted = true;
+      document.getElementById("alertStrip").classList.remove("show");
+    }
+
+    function checkNotifications() {
+      const staffView = isEffectiveStaffView();
+      const myIds = loadMyIds();
+      const alerts = [];
+
+      getTodayBookings().forEach(b => {
+        if (!staffView && !myIds.includes(b.id)) return;
+        const msg = getBookingAlertState(b);
+        if (msg) {
+          const spot = b.type === "bay" ? `เลน ${b.targetNumber}` : `ซิม ${b.targetNumber}`;
+          const who = staffView ? ` (${escapeHtml(b.customerName)})` : " (คิวของฉัน)";
+          alerts.push(`• <b>${spot}</b>${who} : ${msg} [${b.startTime}-${b.endTime}]`);
+        }
+      });
+
+      const strip = document.getElementById("alertStrip");
+      if (alerts.length > 0) {
+        document.getElementById("alertListText").innerHTML = alerts.join("<br>");
+        strip.classList.add("show");
+        const sig = alerts.join("|");
+        if (sig !== lastAlertSignature) {
+          lastAlertSignature = sig;
+          soundMuted = false;
+          playNotificationChime();
+        }
+      } else {
+        strip.classList.remove("show");
+        lastAlertSignature = "";
+      }
+    }
+
+    function updateClockAndPromoBanner() {
+      const now = new Date();
+      document.getElementById("liveClock").textContent = `${now.toTimeString().slice(0, 5)} น.`;
+      const mins = getCurrentMinutes();
+
+      document.getElementById("promoTray1Row").classList.toggle("is-now", mins >= 540 && mins <= 720);
+      document.getElementById("promoTray2Row").classList.toggle("is-now", mins >= 721 && mins <= 1260);
+      document.getElementById("promoSim1Row").classList.toggle("is-now", mins >= 540 && mins <= 780);
+      document.getElementById("promoSim2Row").classList.toggle("is-now", mins >= 781 && mins <= 1200);
+
+      let statusTxt = "นอกช่วงโปร";
+      if (mins >= 540 && mins <= 720) statusTxt = "โปรช่วงที่ 1";
+      else if (mins >= 721 && mins <= 1260) statusTxt = "โปรช่วงที่ 2";
+      document.getElementById("livePromoStatus").textContent = statusTxt;
+    }
+
+    function renderModeBar() {
+      const loggedIn = isStaffLoggedIn();
+      const staffView = isEffectiveStaffView();
+      const sSession = getStaffSession();
+      const modeBar = document.getElementById("modeBar");
+      const modeText = document.getElementById("modeStatusText");
+      const modeActions = document.getElementById("modeActions");
+
+      modeBar.classList.remove("is-customer", "is-staff", "is-preview");
+
+      if (!loggedIn) {
+        modeBar.classList.add("is-customer");
+        modeText.textContent = "🟢 โหมดลูกค้า • ดูสถานะและจองคิวด้วยตนเอง";
+        modeActions.innerHTML = "";
+      } else if (customerPreviewMode) {
+        modeBar.classList.add("is-preview");
+        modeText.textContent = "👁️ มุมมองลูกค้า (เช็คความเรียบร้อย • ซ่อนสถิติและข้อมูลส่วนตัวลูกค้าคนอื่น)";
+        modeActions.innerHTML = `<button type="button" class="mode-switch-btn" onclick="toggleCustomerPreview(false)">กลับสู่โหมดพนักงาน</button>`;
+      } else {
+        modeBar.classList.add("is-staff");
+        const count = getCurrentSessionKeyedCount();
+        modeText.textContent = `🪪 โหมดพนักงาน • สล็อท ${sSession.slot} : ${sSession.name} (คีย์รอบนี้ ${count})`;
+        modeActions.innerHTML = `<button type="button" class="mode-switch-btn" onclick="toggleCustomerPreview(true)">👁️ มุมมองลูกค้า</button>`;
+      }
+
+      document.getElementById("staffLoginBtn").classList.toggle("hidden", loggedIn);
+      document.getElementById("staffLogoutBtn").classList.toggle("hidden", !loggedIn);
+      document.getElementById("staffSummaryTab").classList.toggle("hidden", !staffView);
+      if (!staffView && currentTab === "summary") switchTab("bays");
+    }
+
+    function toggleCustomerPreview(enable) {
+      if (!isStaffLoggedIn()) return;
+      customerPreviewMode = enable;
+      renderAll();
+      showToast(enable ? "สลับเป็นมุมมองลูกค้า (เช็คความเรียบร้อย)" : "กลับมาที่โหมดพนักงานแล้ว");
+    }
+
+    function renderAll() {
+      const staffView = isEffectiveStaffView();
+      const myIds = loadMyIds();
+
+      renderModeBar();
+      renderBays(staffView, myIds);
+      renderSimulator(staffView, myIds);
+      renderMyQueue(myIds);
+      if (staffView) renderStaffSummary();
+      checkNotifications();
+    }
+
+    function renderBays(staffView, myIds) {
+      const f1Grid = document.getElementById("floor1Grid");
+      const f2Grid = document.getElementById("floor2Grid");
+      f1Grid.innerHTML = "";
+      f2Grid.innerHTML = "";
+
+      document.getElementById("floor1Section").classList.toggle("hidden", floorFilter === "2");
+      document.getElementById("floor2Section").classList.toggle("hidden", floorFilter === "1");
+
+      let totalFree = 0, f1Free = 0, f2Free = 0;
+
+      for (let i = 1; i <= 26; i++) {
+        const b = getBayCurrentBooking(i);
+        const state = b ? b.status : "free";
+        if (state === "free") {
+          totalFree++;
+          if (i <= 16) f1Free++; else f2Free++;
+        }
+
+        if (bayFilter !== "all" && bayFilter !== state) continue;
+
+        const isMine = b && myIds.includes(b.id);
+        const alertMsg = b && (staffView || isMine) ? getBookingAlertState(b) : null;
+        const statusText = state === "free" ? "ว่าง" : (state === "booked" ? "จอง" : "ใช้งาน");
+
+        const card = document.createElement("div");
+        card.className = `bay-card status-${state} ${isMine ? "is-mine" : ""}`;
+        card.onclick = () => onBayCardClick(i, b);
+
+        let bodyHtml = "";
+        let footHtml = "";
+
+        if (!b) {
+          bodyHtml = `
+            <div class="bay-line bay-highlight" style="color:var(--status-free-text);">พร้อมให้บริการ</div>
+            <div class="bay-line">กันเลน 1 ชม.</div>
+          `;
+          footHtml = `<span>35฿/ถาด</span><span>กดจอง →</span>`;
+        } else if (staffView || isMine) {
+          const trayTxt = b.freeTrays > 0 ? `${b.paidTrays}(+${b.freeTrays}) ถาด` : `${b.paidTrays} ถาด`;
+          const staffTag = staffView && b.staffName
+            ? `<div class="staff-badge">${b.staffSlot ? `S${b.staffSlot} ` : ""}${escapeHtml(b.staffName)}</div>`
+            : "";
+          bodyHtml = `
+            <div class="bay-line bay-highlight">${escapeHtml(b.customerName)}</div>
+            <div class="bay-line">${b.startTime}-${b.endTime} • ${trayTxt}</div>
+            ${staffTag}
+          `;
+          footHtml = `<span>${b.price.toLocaleString()}฿</span><span>${staffView ? 'แก้ไข' : '<span class="mine-badge">คิวฉัน</span>'}</span>`;
+        } else {
+          bodyHtml = `
+            <div class="bay-line bay-highlight">${state === "active" ? "มีผู้ใช้งาน" : "มีคิวจอง"}</div>
+            <div class="bay-line">${b.startTime}-${b.endTime} น.</div>
+          `;
+          footHtml = `<span>กัน 1 ชม.</span><span>ไม่ว่าง</span>`;
+        }
+
+        card.innerHTML = `
+          <div>
+            <div class="bay-top">
+              <span class="bay-num">เลน ${i}</span>
+              <span class="status-tag">${statusText}</span>
+            </div>
+            ${alertMsg ? `<span class="alert-mini">🔔 ${alertMsg}</span>` : ""}
+            <div class="bay-body">${bodyHtml}</div>
+          </div>
+          <div class="bay-foot">${footHtml}</div>
+        `;
+
+        if (i <= 16) f1Grid.appendChild(card); else f2Grid.appendChild(card);
+      }
+
+      if (!f1Grid.children.length) f1Grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">ไม่มีเลนในตัวกรองนี้</div>`;
+      if (!f2Grid.children.length) f2Grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">ไม่มีเลนในตัวกรองนี้</div>`;
+
+      document.getElementById("tabBayFreeCount").textContent = `ว่าง ${totalFree}`;
+      document.getElementById("floor1Count").textContent = `ว่าง ${f1Free}/16`;
+      document.getElementById("floor2Count").textContent = `ว่าง ${f2Free}/10`;
+    }
+
+    function renderSimulator(staffView, myIds) {
+      const grid = document.getElementById("simGrid");
+      grid.innerHTML = "";
+      let simFree = 0;
+
+      for (let s = 1; s <= 10; s++) {
+        const b = getSimSlotCurrentBooking(s);
+        const state = b ? b.status : "free";
+        if (state === "free") simFree++;
+
+        const isMine = b && myIds.includes(b.id);
+        const alertMsg = b && (staffView || isMine) ? getBookingAlertState(b) : null;
+        const statusText = state === "free" ? "ว่าง" : (state === "booked" ? "จอง" : "ใช้งาน");
+
+        const card = document.createElement("div");
+        card.className = `bay-card sim-card status-${state} ${isMine ? "is-mine" : ""}`;
+        card.onclick = () => onSimCardClick(s, b);
+
+        let bodyHtml = "";
+        let footHtml = "";
+
+        if (!b) {
+          bodyHtml = `
+            <div class="bay-line bay-highlight" style="color:var(--status-free-text);">สล็อทว่าง</div>
+            <div class="bay-line">ระบุเวลา + ชม.</div>
+          `;
+          footHtml = `<span>200-350฿/ชม.</span><span>กดจอง →</span>`;
+        } else if (staffView || isMine) {
+          const staffTag = staffView && b.staffName
+            ? `<div class="staff-badge">${b.staffSlot ? `S${b.staffSlot} ` : ""}${escapeHtml(b.staffName)}</div>`
+            : "";
+          bodyHtml = `
+            <div class="bay-line bay-highlight">${escapeHtml(b.customerName)}</div>
+            <div class="bay-line">${b.startTime}-${b.endTime} (${b.hours}ชม.)</div>
+            ${staffTag}
+          `;
+          footHtml = `<span>${b.price.toLocaleString()}฿</span><span>${staffView ? 'แก้ไข' : '<span class="mine-badge">คิวฉัน</span>'}</span>`;
+        } else {
+          bodyHtml = `
+            <div class="bay-line bay-highlight">${state === "active" ? "กำลังใช้งาน" : "มีคิวจอง"}</div>
+            <div class="bay-line">${b.startTime}-${b.endTime} (${b.hours}ชม.)</div>
+          `;
+          footHtml = `<span>ห้องซิม</span><span>ไม่ว่าง</span>`;
+        }
+
+        card.innerHTML = `
+          <div>
+            <div class="bay-top">
+              <span class="bay-num">ซิม ${s}</span>
+              <span class="status-tag">${statusText}</span>
+            </div>
+            ${alertMsg ? `<span class="alert-mini">🔔 ${alertMsg}</span>` : ""}
+            <div class="bay-body">${bodyHtml}</div>
+          </div>
+          <div class="bay-foot">${footHtml}</div>
+        `;
+        grid.appendChild(card);
+      }
+
+      document.getElementById("tabSimFreeCount").textContent = `ว่าง ${simFree}`;
+    }
+
+    function renderMyQueue(myIds) {
+      const listEl = document.getElementById("myQueueList");
+      const myBookings = getTodayBookings()
+        .filter(b => myIds.includes(b.id) && b.status !== "completed")
+        .sort((a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime));
+
+      document.getElementById("tabMyCount").textContent = myBookings.length;
+
+      if (myBookings.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">ยังไม่มีรายการจองของคุณวันนี้ • สอบถามโทร <a href="tel:0884269260" style="color:var(--golf-primary); font-weight:600;">088 426 9260</a></div>`;
+        return;
+      }
+
+      listEl.innerHTML = myBookings.map(b => {
+        const title = b.type === "bay"
+          ? `⛳ เลน ${b.targetNumber} (${b.targetNumber <= 16 ? "ชั้นล่าง" : "ชั้นบน"})`
+          : `🖥️ ซิม สล็อท ${b.targetNumber}`;
+        const detail = b.type === "bay" ? `${b.paidTrays} ถาด (รับ ${b.totalReceived})` : `${b.hours} ชม.`;
+        const alertMsg = getBookingAlertState(b);
+        const isConfirming = pendingCancelId === b.id;
+
+        return `
+          <div class="queue-item">
+            <div style="min-width:0;">
+              <div class="one-line" style="font-weight:700; color:var(--golf-dark); font-size:0.9rem;">
+                ${title} • ${b.startTime}-${b.endTime} น.
+                <span class="status-tag" style="margin-left:4px; background:${b.status==='active'?'#FEE2E2':'#FEF3C7'}; color:${b.status==='active'?'#B91C1C':'#B45309'};">${b.status==='active'?'ใช้งาน':'จอง'}</span>
+                ${alertMsg ? `<span class="alert-mini" style="margin-left:4px;">🔔 ${alertMsg}</span>` : ""}
+              </div>
+              <div class="one-line" style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">
+                ${escapeHtml(b.customerName)} (${escapeHtml(b.customerPhone)}) • ${detail} • <b>${b.price.toLocaleString()} บ.</b>
+              </div>
+            </div>
+            <div>
+              ${isConfirming
+                ? `<div style="display:flex; gap:5px;">
+                     <button type="button" class="btn btn-sm btn-danger" onclick="confirmCancelMyBooking('${b.id}')">ยืนยันยกเลิก</button>
+                     <button type="button" class="btn btn-sm btn-secondary" onclick="pendingCancelId=null; renderMyQueue(loadMyIds())">ไม่ยกเลิก</button>
+                   </div>`
+                : `<button type="button" class="btn btn-sm btn-danger" onclick="pendingCancelId='${b.id}'; renderMyQueue(loadMyIds())">ยกเลิกคิวของฉัน</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderStaffSummary() {
+      if (!isEffectiveStaffView()) return;
+
+      const today = getTodayDateStr();
+      const todayBookings = getTodayBookings();
+      const sSession = getStaffSession();
+      const sessionCount = getCurrentSessionKeyedCount();
+
+      document.getElementById("activeStaffBanner").innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:0.84rem;">
+          <div class="one-line">
+            <b>🪪 กำลังใช้งาน:</b> สล็อท ${sSession.slot} (${escapeHtml(sSession.name)}) • เข้างาน ${sSession.loginAt} น.
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span><b>คีย์รอบนี้:</b> <strong style="color:var(--golf-dark);">${sessionCount} รายการ</strong></span>
+            <button type="button" class="logout-btn" onclick="logoutStaffNow()">🚪 ออกจากระบบ</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("summaryDateLabel").textContent = `ข้อมูลวันที่ ${today} (นับ 1 คีย์ = 1 การใช้งานเลนหรือห้องซิม)`;
+
+      let totalTrays = 0, totalHours = 0, totalRevenue = 0, totalStaffKeyed = 0;
+      const byPerson = {};
+      const personOptions = [];
+
+      todayBookings.forEach(b => {
+        totalRevenue += Number(b.price) || 0;
+        if (b.type === "bay") totalTrays += Number(b.totalReceived) || 0;
+        if (b.type === "sim") totalHours += Number(b.hours) || 0;
+
+        const hasStaff = Boolean(b.staffName && b.staffName.trim());
+        const personKey = hasStaff
+          ? `${b.staffSlot ? `S${b.staffSlot}:` : ""}${b.staffName.trim()}`
+          : "ลูกค้าจองเอง (ยังไม่ระบุพนักงาน)";
+        const personLabel = hasStaff
+          ? `${b.staffSlot ? `สล็อท ${b.staffSlot} • ` : ""}${b.staffName.trim()}`
+          : "ลูกค้าจองเอง (ยังไม่ระบุพนักงาน)";
+
+        if (hasStaff) totalStaffKeyed++;
+
+        if (!byPerson[personKey]) {
+          byPerson[personKey] = {
+            key: personKey,
+            label: personLabel,
+            bayCount: 0,
+            simCount: 0,
+            totalCount: 0,
+            trays: 0,
+            hours: 0,
+            revenue: 0,
+            items: []
+          };
+          personOptions.push({ key: personKey, label: personLabel });
+        }
+
+        const p = byPerson[personKey];
+        if (b.type === "bay") {
+          p.bayCount++;
+          p.trays += Number(b.totalReceived) || 0;
+        } else {
+          p.simCount++;
+          p.hours += Number(b.hours) || 0;
+        }
+        p.totalCount++;
+        p.revenue += Number(b.price) || 0;
+        p.items.push(b);
+      });
+
+      document.getElementById("summaryStatsRow").innerHTML = `
+        <div class="stat-card"><div class="stat-label">คิวใช้งานวันนี้</div><div class="stat-value">${todayBookings.length} รายการ</div></div>
+        <div class="stat-card"><div class="stat-label">พนักงานคีย์/ดูแล</div><div class="stat-value">${totalStaffKeyed} รายการ</div></div>
+        <div class="stat-card"><div class="stat-label">ถาดรวม / ซิมรวม</div><div class="stat-value">${totalTrays} ถ. / ${totalHours} ชม.</div></div>
+        <div class="stat-card"><div class="stat-label">ยอดรวมวันนี้</div><div class="stat-value">${totalRevenue.toLocaleString()} ฿</div></div>
+      `;
+
+      const staffBody = document.getElementById("staffSummaryBody");
+      const keys = Object.keys(byPerson);
+      staffBody.innerHTML = keys.length === 0
+        ? `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">ยังไม่มีรายการวันนี้</td></tr>`
+        : keys.map(k => {
+            const d = byPerson[k];
+            return `
+              <tr>
+                <td><b>${escapeHtml(d.label)}</b></td>
+                <td>${d.bayCount} เลน</td>
+                <td>${d.simCount} ซิม</td>
+                <td><b>${d.totalCount} ครั้ง</b></td>
+                <td>${d.trays} ถาด</td>
+                <td>${d.hours} ชม.</td>
+                <td><b>${d.revenue.toLocaleString()} บ.</b></td>
+              </tr>
+            `;
+          }).join("");
+
+      const filterEl = document.getElementById("staffPersonFilter");
+      const prevVal = filterEl.value || "all";
+      filterEl.innerHTML = `<option value="all">ดูทุกคนวันนี้ (${todayBookings.length})</option>` +
+        personOptions.map(o => `<option value="${escapeHtml(o.key)}">${escapeHtml(o.label)} (${byPerson[o.key].totalCount})</option>`).join("");
+      filterEl.value = byPerson[prevVal] ? prevVal : "all";
+
+      const selectedKey = filterEl.value;
+      const listToShow = selectedKey === "all"
+        ? todayBookings
+        : (byPerson[selectedKey] ? byPerson[selectedKey].items : []);
+
+      const statusMap = { booked: "จองแล้ว", active: "กำลังใช้งาน", completed: "เสร็จสิ้น" };
+      const keyedListEl = document.getElementById("staffKeyedItemsList");
+
+      if (listToShow.length === 0) {
+        keyedListEl.innerHTML = `<div class="empty-state" style="padding:14px;">ยังไม่มีบันทึกการคีย์รายการ</div>`;
+      } else {
+        const sortedItems = [...listToShow].sort((a, b) => timeToMinutes(b.startTime) - timeToMinutes(a.startTime));
+        keyedListEl.innerHTML = sortedItems.map(b => {
+          const staffWho = b.staffName
+            ? `[${b.staffSlot ? `S${b.staffSlot}: ` : ""}${escapeHtml(b.staffName)}]`
+            : `[ลูกค้าจองเอง]`;
+          const spot = b.type === "bay" ? `⛳ เลน ${b.targetNumber}` : `🖥️ ซิม ${b.targetNumber}`;
+          const info = b.type === "bay"
+            ? `${b.paidTrays}${b.freeTrays > 0 ? `(+${b.freeTrays})` : ""} ถาด`
+            : `${b.hours} ชม.`;
+          const keyTime = b.createdAt ? `คีย์เมื่อ ${b.createdAt}` : `เวลา ${b.startTime}`;
+
+          return `
+            <div class="record-line">
+              <div class="record-left">
+                <b style="color:var(--golf-dark);">${staffWho}</b>
+                <span><b>${spot}</b></span>
+                <span>• ${escapeHtml(b.customerName)}</span>
+                <span>• ${b.startTime}-${b.endTime} น.</span>
+                <span>• ${info}</span>
+                <span>• <b>${b.price.toLocaleString()}฿</b></span>
+                <span>• ${statusMap[b.status] || b.status}</span>
+              </div>
+              <div style="color:var(--text-muted); font-size:0.72rem;">${keyTime}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const allBody = document.getElementById("allBookingsBody");
+      allBody.innerHTML = todayBookings.length === 0
+        ? `<tr><td colspan="9" style="text-align:center; color:var(--text-muted);">ยังไม่มีรายการวันนี้</td></tr>`
+        : [...todayBookings]
+            .sort((a, b) => timeToMinutes(b.startTime) - timeToMinutes(a.startTime))
+            .map(b => `
+              <tr>
+                <td><b>${b.type === "bay" ? `เลน ${b.targetNumber}` : `ซิม ${b.targetNumber}`}</b></td>
+                <td>${b.startTime}-${b.endTime}</td>
+                <td>${escapeHtml(b.customerName)}</td>
+                <td>${escapeHtml(b.customerPhone)}</td>
+                <td>${b.type === "bay" ? `${b.paidTrays} ถาด (รับ ${b.totalReceived})` : `${b.hours} ชม.`}</td>
+                <td>${b.price.toLocaleString()} บ.</td>
+                <td>${statusMap[b.status] || b.status}</td>
+                <td>${b.staffName ? `${b.staffSlot ? `S${b.staffSlot}: ` : ""}${escapeHtml(b.staffName)}` : "ลูกค้าจองเอง"}</td>
+                <td><button type="button" class="btn btn-sm btn-secondary" onclick="openStaffEditModal('${b.id}')">แก้ไข</button></td>
+              </tr>
+            `).join("");
+    }
+
+    function switchTab(tab) {
+      if (tab === "summary" && !isEffectiveStaffView()) return;
+      currentTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tab));
+      ["bays", "simulator", "myqueue", "summary"].forEach(n => {
+        const el = document.getElementById(`view-${n}`);
+        if (el) el.classList.toggle("hidden", n !== tab);
+      });
+    }
+
+    function setFloorFilter(floor, btn) {
+      floorFilter = floor;
+      document.querySelectorAll("[data-floor]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderBays(isEffectiveStaffView(), loadMyIds());
+    }
+
+    function setBayFilter(filter, btn) {
+      bayFilter = filter;
+      document.querySelectorAll("[data-status]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderBays(isEffectiveStaffView(), loadMyIds());
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    function onBayCardClick(bayNumber, booking) {
+      if (!booking) return openBayModal(bayNumber);
+      if (isEffectiveStaffView()) return openStaffEditModal(booking.id);
+      openDetailModal(booking, loadMyIds().includes(booking.id));
+    }
+
+    function openBayModal(bayNumber) {
+      document.getElementById("bayError").classList.remove("show");
+      document.getElementById("bayNumberInput").value = bayNumber;
+      document.getElementById("bayModalTitle").textContent = `⛳ จองเลน ${bayNumber} (${bayNumber <= 16 ? "ชั้นล่าง" : "ชั้นบน"})`;
+      document.getElementById("bayCustName").value = "";
+      document.getElementById("bayCustPhone").value = "";
+      document.getElementById("bayStartTime").value = getNowHHMM(0);
+      document.getElementById("bayTrays").value = 3;
+      updateBayCalc();
+      openModal("bayModal");
+    }
+
+    function setTrays(n) {
+      document.getElementById("bayTrays").value = n;
+      updateBayCalc();
+    }
+
+    function updateBayCalc() {
+      const startTime = document.getElementById("bayStartTime").value || getNowHHMM(0);
+      const endTime = minutesToTime(timeToMinutes(startTime) + 60);
+      document.getElementById("bayEndTimePreview").value = `${endTime} น.`;
+
+      const calc = calculateTrayPricing(document.getElementById("bayTrays").value, startTime);
+      document.getElementById("bayCalcBox").innerHTML = `
+        <div class="calc-line"><span>โปรโมชั่น</span><span>${calc.promoName}</span></div>
+        <div class="calc-line"><span>จำนวนถาด</span><span>ซื้อ ${calc.paidTrays} • ฟรี ${calc.freeTrays} (รวม ${calc.totalReceived} ถาด)</span></div>
+        <div class="calc-total"><span>ยอดชำระสุทธิ</span><span>${calc.price.toLocaleString()} บาท</span></div>
+      `;
+    }
+
+    function submitBayBooking(e) {
+      e.preventDefault();
+      const errEl = document.getElementById("bayError");
+      errEl.classList.remove("show");
+
+      const bayNumber = Number(document.getElementById("bayNumberInput").value);
+      const name = document.getElementById("bayCustName").value.trim();
+      const phone = document.getElementById("bayCustPhone").value.trim();
+      const startTime = document.getElementById("bayStartTime").value;
+      const trays = parseInt(document.getElementById("bayTrays").value, 10);
+
+      if (!name || !phone || !startTime || !trays || trays < 1) {
+        errEl.textContent = "กรุณากรอกข้อมูลให้ครบถ้วน";
+        errEl.classList.add("show");
+        return;
+      }
+
+      const endTime = minutesToTime(timeToMinutes(startTime) + 60);
+      if (hasTimeOverlap("bay", bayNumber, startTime, endTime)) {
+        errEl.textContent = `เลน ${bayNumber} มีคิวช่วง ${startTime}-${endTime} น. แล้ว`;
+        errEl.classList.add("show");
+        return;
+      }
+
+      const calc = calculateTrayPricing(trays, startTime);
+      const staffView = isEffectiveStaffView();
+      const staff = staffView ? getStaffSession() : null;
+      const initialStatus = (staff && (timeToMinutes(startTime) - getCurrentMinutes() <= 5)) ? "active" : "booked";
+
+      const newBooking = {
+        id: "bk_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        date: getTodayDateStr(),
+        createdAt: getNowHHMM(0),
+        type: "bay",
+        targetNumber: bayNumber,
+        customerName: name,
+        customerPhone: phone,
+        startTime,
+        endTime,
+        paidTrays: calc.paidTrays,
+        freeTrays: calc.freeTrays,
+        totalReceived: calc.totalReceived,
+        hours: 1,
+        price: calc.price,
+        status: initialStatus,
+        staffSlot: staff ? staff.slot : null,
+        staffName: staff ? staff.name : "",
+        sessionId: staff ? staff.sessionId : null
+      };
+
+      const list = loadBookings();
+      list.push(newBooking);
+      saveBookings(list);
+      if (!staff) addMyBookingId(newBooking.id);
+
+      closeModal("bayModal");
+      renderAll();
+      showToast(`จองเลน ${bayNumber} (${startTime}-${endTime} น.) สำเร็จ`);
+    }
+
+    function onSimCardClick(slotNumber, booking) {
+      if (!booking) return openSimModal(slotNumber);
+      if (isEffectiveStaffView()) return openStaffEditModal(booking.id);
+      openDetailModal(booking, loadMyIds().includes(booking.id));
+    }
+
+    function openSimModal(preferredSlot) {
+      document.getElementById("simError").classList.remove("show");
+      const select = document.getElementById("simSlotSelect");
+      select.innerHTML = "";
+      let firstFree = null;
+
+      for (let s = 1; s <= 10; s++) {
+        const b = getSimSlotCurrentBooking(s);
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = b ? `สล็อท ${s} (มีคิว ${b.startTime}-${b.endTime})` : `สล็อท ${s} (ว่าง)`;
+        if (!b && firstFree === null) firstFree = s;
+        select.appendChild(opt);
+      }
+
+      select.value = preferredSlot || firstFree || 1;
+      document.getElementById("simCustName").value = "";
+      document.getElementById("simCustPhone").value = "";
+      document.getElementById("simStartTime").value = getNowHHMM(0);
+      document.getElementById("simHours").value = "1";
+      updateSimCalc();
+      openModal("simModal");
+    }
+
+    function updateSimCalc() {
+      const startTime = document.getElementById("simStartTime").value || getNowHHMM(0);
+      const hours = document.getElementById("simHours").value || "1";
+      const calc = calculateSimPricing(startTime, hours);
+
+      document.getElementById("simEndTimePreview").value = `${calc.endTime} น. (รวม ${calc.hours} ชม.)`;
+      document.getElementById("simCalcBox").innerHTML = `
+        <div class="calc-line"><span>เรทราคา</span><span>${calc.promoName}</span></div>
+        <div class="calc-line"><span>เวลาเล่น</span><span>${startTime} - ${calc.endTime} น.</span></div>
+        <div class="calc-total"><span>ยอดชำระสุทธิ</span><span>${calc.price.toLocaleString()} บาท</span></div>
+      `;
+    }
+
+    function submitSimBooking(e) {
+      e.preventDefault();
+      const errEl = document.getElementById("simError");
+      errEl.classList.remove("show");
+
+      const slotNumber = Number(document.getElementById("simSlotSelect").value);
+      const name = document.getElementById("simCustName").value.trim();
+      const phone = document.getElementById("simCustPhone").value.trim();
+      const startTime = document.getElementById("simStartTime").value;
+      const hours = parseInt(document.getElementById("simHours").value, 10);
+
+      const calc = calculateSimPricing(startTime, hours);
+      if (hasTimeOverlap("sim", slotNumber, startTime, calc.endTime)) {
+        errEl.textContent = `สล็อท ${slotNumber} มีคิวซ้อนช่วง ${startTime}-${calc.endTime} น.`;
+        errEl.classList.add("show");
+        return;
+      }
+
+      const staffView = isEffectiveStaffView();
+      const staff = staffView ? getStaffSession() : null;
+      const initialStatus = (staff && (timeToMinutes(startTime) - getCurrentMinutes() <= 5)) ? "active" : "booked";
+
+      const newBooking = {
+        id: "sim_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        date: getTodayDateStr(),
+        createdAt: getNowHHMM(0),
+        type: "sim",
+        targetNumber: slotNumber,
+        customerName: name,
+        customerPhone: phone,
+        startTime,
+        endTime: calc.endTime,
+        paidTrays: 0,
+        freeTrays: 0,
+        totalReceived: 0,
+        hours,
+        price: calc.price,
+        status: initialStatus,
+        staffSlot: staff ? staff.slot : null,
+        staffName: staff ? staff.name : "",
+        sessionId: staff ? staff.sessionId : null
+      };
+
+      const list = loadBookings();
+      list.push(newBooking);
+      saveBookings(list);
+      if (!staff) addMyBookingId(newBooking.id);
+
+      closeModal("simModal");
+      renderAll();
+      showToast(`จองห้องซิม สล็อท ${slotNumber} (${startTime}-${calc.endTime} น.) สำเร็จ`);
+    }
+
+    function openDetailModal(b, isMine) {
+      document.getElementById("detailModalTitle").textContent =
+        b.type === "bay" ? `⛳ เลนที่ ${b.targetNumber}` : `🖥️ ซิม สล็อทที่ ${b.targetNumber}`;
+
+      const body = document.getElementById("detailModalBody");
+      const footer = document.getElementById("detailModalFooter");
+      const statusTxt = b.status === "active" ? "กำลังใช้งาน" : "จองแล้ว";
+
+      if (isMine) {
+        const extra = b.type === "bay"
+          ? `<div><b>จำนวนถาด:</b> ซื้อ ${b.paidTrays} ถาด (รับ ${b.totalReceived} ถาด)</div>`
+          : `<div><b>ระยะเวลา:</b> ${b.hours} ชั่วโมง</div>`;
+        body.innerHTML = `
+          <div style="background:var(--golf-tint); padding:12px; border-radius:12px; display:flex; flex-direction:column; gap:5px;">
+            <div><span class="mine-badge">คิวของฉัน</span></div>
+            <div><b>สถานะ:</b> ${statusTxt}</div>
+            <div><b>ผู้จอง:</b> ${escapeHtml(b.customerName)} (${escapeHtml(b.customerPhone)})</div>
+            <div><b>เวลา:</b> ${b.startTime} - ${b.endTime} น.</div>
+            ${extra}
+            <div><b>ยอดชำระ:</b> ${b.price.toLocaleString()} บาท</div>
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-top:8px;">
+            สอบถามโทร: <a href="tel:0884269260" style="color:var(--golf-primary); font-weight:600;">088 426 9260</a>
+          </div>
+        `;
+        footer.innerHTML = `
+          <button type="button" class="btn btn-danger btn-sm" id="modalCancelBtn" onclick="armDetailCancel('${b.id}')">ยกเลิกคิวของฉัน</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('detailModal')">ปิด</button>
+        `;
+      } else {
+        body.innerHTML = `
+          <div style="background:#FAFBF9; border:1px solid var(--border-soft); padding:12px; border-radius:12px; display:flex; flex-direction:column; gap:5px;">
+            <div><b>สถานะ:</b> ${statusTxt}</div>
+            <div><b>เวลาจอง:</b> ${b.startTime} - ${b.endTime} น.</div>
+            <div style="color:var(--text-muted); font-size:0.78rem;">🔒 ไม่แสดงชื่อและเบอร์โทรของลูกค้ารายอื่น</div>
+            <div style="font-size:0.78rem; margin-top:4px;">สอบถามโทร: <a href="tel:0884269260" style="color:var(--golf-primary); font-weight:600;">088 426 9260</a></div>
+          </div>
+        `;
+        footer.innerHTML = `<button type="button" class="btn btn-primary btn-sm" onclick="closeModal('detailModal')">ตกลง</button>`;
+      }
+      openModal("detailModal");
+    }
+
+    function armDetailCancel(bookingId) {
+      const btn = document.getElementById("modalCancelBtn");
+      if (!btn.dataset.armed) {
+        btn.dataset.armed = "1";
+        btn.textContent = "กดอีกครั้งเพื่อยืนยันยกเลิก";
+        return;
+      }
+      confirmCancelMyBooking(bookingId, true);
+    }
+
+    function confirmCancelMyBooking(bookingId, fromModal = false) {
+      if (!loadMyIds().includes(bookingId)) return showToast("ไม่มีสิทธิ์ยกเลิกคิวผู้อื่น");
+      saveBookings(loadBookings().filter(b => b.id !== bookingId));
+      pendingCancelId = null;
+      if (fromModal) closeModal("detailModal");
+      renderAll();
+      showToast("ยกเลิกคิวของฉันเรียบร้อยแล้ว");
+    }
+
+    function renderStaffSlotPicker(selectedSlot) {
+      const slots = loadStaffSlots();
+      document.getElementById("staffSlotPicker").innerHTML = slots.map(s => `
+        <button type="button" class="staff-slot-btn ${Number(selectedSlot) === s.slot ? "selected" : ""}" onclick="selectStaffSlot(${s.slot})">
+          <div class="staff-slot-num">สล็อท ${s.slot}</div>
+          <div class="staff-slot-name">${escapeHtml(s.name)}</div>
+        </button>
+      `).join("");
+    }
+
+    function selectStaffSlot(slotNum) {
+      document.getElementById("selectedStaffSlot").value = slotNum;
+      const found = loadStaffSlots().find(s => s.slot === Number(slotNum));
+      document.getElementById("staffNameInput").value = found ? found.name : `พนักงาน ${slotNum}`;
+      renderStaffSlotPicker(slotNum);
+    }
+
+    function openStaffLoginModal() {
+      document.getElementById("staffLoginError").classList.remove("show");
+      document.getElementById("staffCodeInput").value = "";
+      selectStaffSlot(1);
+      openModal("staffLoginModal");
+    }
+
+    function logoutStaffNow() {
+      setStaffSession(null);
+      customerPreviewMode = false;
+      renderAll();
+      showToast("ออกจากระบบพนักงานเรียบร้อยแล้ว");
+    }
+
+    function submitStaffLogin(e) {
+      e.preventDefault();
+      const errEl = document.getElementById("staffLoginError");
+      errEl.classList.remove("show");
+
+      const slot = Number(document.getElementById("selectedStaffSlot").value) || 1;
+      const name = document.getElementById("staffNameInput").value.trim();
+      const code = document.getElementById("staffCodeInput").value.trim();
+
+      if (!name) {
+        errEl.textContent = "กรุณาระบุชื่อพนักงาน";
+        errEl.classList.add("show");
+        return;
+      }
+      if (code !== STAFF_PASSCODE) {
+        errEl.textContent = "รหัสผ่านพนักงานไม่ถูกต้อง กรุณาลองใหม่";
+        errEl.classList.add("show");
+        return;
+      }
+
+      saveStaffSlotName(slot, name);
+      customerPreviewMode = false;
+      setStaffSession({
+        verified: true,
+        sessionId: "sess_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        slot,
+        name,
+        loginAt: getNowHHMM(0)
+      });
+
+      closeModal("staffLoginModal");
+      renderAll();
+      showToast(`เข้าสู่ระบบสล็อท ${slot} : ${name}`);
+    }
+
+    function openStaffEditModal(bookingId) {
+      if (!isEffectiveStaffView()) return openStaffLoginModal();
+      const b = loadBookings().find(x => x.id === bookingId);
+      if (!b) return;
+
+      document.getElementById("editError").classList.remove("show");
+      document.getElementById("editBookingId").value = b.id;
+      document.getElementById("editBookingType").value = b.type;
+      document.getElementById("editModalTitle").textContent =
+        b.type === "bay" ? `✏️ แก้ไขคิว เลนที่ ${b.targetNumber}` : `✏️ แก้ไขคิว ซิม สล็อท ${b.targetNumber}`;
+
+      document.getElementById("editCustName").value = b.customerName;
+      document.getElementById("editCustPhone").value = b.customerPhone;
+      document.getElementById("editStatus").value = b.status;
+      document.getElementById("editStartTime").value = b.startTime;
+
+      const delBtn = document.getElementById("deleteBookingBtn");
+      delBtn.dataset.armed = "";
+      delBtn.textContent = "ลบคิวนี้";
+
+      const targetSelect = document.getElementById("editTargetNum");
+      targetSelect.innerHTML = "";
+      const maxNum = b.type === "bay" ? 26 : 10;
+      document.getElementById("editTargetLabel").textContent = b.type === "bay" ? "หมายเลขเลน" : "สล็อทซิมูเลเตอร์";
+      for (let i = 1; i <= maxNum; i++) {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = b.type === "bay" ? `เลน ${i}` : `สล็อท ${i}`;
+        targetSelect.appendChild(opt);
+      }
+      targetSelect.value = b.targetNumber;
+
+      if (b.type === "bay") {
+        document.getElementById("editTraysGroup").classList.remove("hidden");
+        document.getElementById("editHoursGroup").classList.add("hidden");
+        document.getElementById("editTrays").value = b.paidTrays || 1;
+      } else {
+        document.getElementById("editTraysGroup").classList.add("hidden");
+        document.getElementById("editHoursGroup").classList.remove("hidden");
+        document.getElementById("editHours").value = b.hours || 1;
+      }
+
+      const staffSession = getStaffSession();
+      const slotSelect = document.getElementById("editStaffSlot");
+      slotSelect.innerHTML = loadStaffSlots().map(s => `<option value="${s.slot}">สล็อท ${s.slot} (${escapeHtml(s.name)})</option>`).join("");
+      slotSelect.value = b.staffSlot || staffSession.slot;
+
+      document.getElementById("editStaffOwner").value = b.staffName || staffSession.name;
+      document.getElementById("editVerifyCode").value = "";
+
+      updateEditPreview();
+      openModal("staffEditModal");
+    }
+
+    function updateEditPreview() {
+      const type = document.getElementById("editBookingType").value;
+      const startTime = document.getElementById("editStartTime").value || "09:00";
+
+      if (type === "bay") {
+        const calc = calculateTrayPricing(document.getElementById("editTrays").value || 1, startTime);
+        const endTime = minutesToTime(timeToMinutes(startTime) + 60);
+        document.getElementById("editCalcBox").innerHTML = `
+          <div class="calc-line"><span>เวลา (กัน 1 ชม.)</span><span>${startTime} - ${endTime} น.</span></div>
+          <div class="calc-line"><span>ถาด</span><span>ซื้อ ${calc.paidTrays} / ฟรี ${calc.freeTrays} (รวม ${calc.totalReceived} ถาด)</span></div>
+          <div class="calc-total"><span>ยอดรวม</span><span>${calc.price.toLocaleString()} บาท</span></div>
+        `;
+      } else {
+        const calc = calculateSimPricing(startTime, document.getElementById("editHours").value || 1);
+        document.getElementById("editCalcBox").innerHTML = `
+          <div class="calc-line"><span>เวลาเล่น</span><span>${startTime} - ${calc.endTime} น. (${calc.hours} ชม.)</span></div>
+          <div class="calc-total"><span>ยอดรวม</span><span>${calc.price.toLocaleString()} บาท</span></div>
+        `;
+      }
+    }
+
+    function submitStaffEdit(e) {
+      e.preventDefault();
+      const errEl = document.getElementById("editError");
+      errEl.classList.remove("show");
+
+      if (document.getElementById("editVerifyCode").value.trim() !== STAFF_PASSCODE) {
+        errEl.textContent = "รหัสยืนยันพนักงานไม่ถูกต้อง กรุณาลองใหม่";
+        errEl.classList.add("show");
+        return;
+      }
+
+      const id = document.getElementById("editBookingId").value;
+      const list = loadBookings();
+      const idx = list.findIndex(b => b.id === id);
+      if (idx === -1) return;
+
+      const b = list[idx];
+      const newTarget = Number(document.getElementById("editTargetNum").value);
+      const newStatus = document.getElementById("editStatus").value;
+      const newStart = document.getElementById("editStartTime").value;
+      const newSlotOwner = Number(document.getElementById("editStaffSlot").value);
+      const newStaffOwner = document.getElementById("editStaffOwner").value.trim();
+      const staffSession = getStaffSession();
+
+      let newEnd = "";
+      let updatedFields = {};
+      if (b.type === "bay") {
+        newEnd = minutesToTime(timeToMinutes(newStart) + 60);
+        const calc = calculateTrayPricing(parseInt(document.getElementById("editTrays").value, 10) || 1, newStart);
+        updatedFields = { paidTrays: calc.paidTrays, freeTrays: calc.freeTrays, totalReceived: calc.totalReceived, price: calc.price };
+      } else {
+        const calc = calculateSimPricing(newStart, parseInt(document.getElementById("editHours").value, 10) || 1);
+        newEnd = calc.endTime;
+        updatedFields = { hours: calc.hours, price: calc.price };
+      }
+
+      if (newStatus !== "completed" && hasTimeOverlap(b.type, newTarget, newStart, newEnd, b.id)) {
+        errEl.textContent = `มีคิวซ้อนในช่วงเวลา ${newStart}-${newEnd} น.`;
+        errEl.classList.add("show");
+        return;
+      }
+
+      const assignedSessionId = b.sessionId || (staffSession ? staffSession.sessionId : null);
+
+      list[idx] = {
+        ...b,
+        targetNumber: newTarget,
+        customerName: document.getElementById("editCustName").value.trim(),
+        customerPhone: document.getElementById("editCustPhone").value.trim(),
+        status: newStatus,
+        startTime: newStart,
+        endTime: newEnd,
+        staffSlot: newSlotOwner,
+        staffName: newStaffOwner,
+        sessionId: assignedSessionId,
+        ...updatedFields
+      };
+
+      saveBookings(list);
+      closeModal("staffEditModal");
+      renderAll();
+      showToast("บันทึกการแก้ไขเรียบร้อยแล้ว");
+    }
+
+    function deleteBookingAsStaff() {
+      const errEl = document.getElementById("editError");
+      errEl.classList.remove("show");
+
+      if (document.getElementById("editVerifyCode").value.trim() !== STAFF_PASSCODE) {
+        errEl.textContent = "รหัสยืนยันพนักงานไม่ถูกต้อง กรุณากรอกรหัสก่อนลบ";
+        errEl.classList.add("show");
+        return;
+      }
+
+      const btn = document.getElementById("deleteBookingBtn");
+      if (!btn.dataset.armed) {
+        btn.dataset.armed = "1";
+        btn.textContent = "กดอีกครั้งเพื่อยืนยันลบ";
+        return;
+      }
+
+      const id = document.getElementById("editBookingId").value;
+      saveBookings(loadBookings().filter(b => b.id !== id));
+      closeModal("staffEditModal");
+      renderAll();
+      showToast("ลบคิวเรียบร้อยแล้ว");
+    }
+
+    function openClearCompletedModal() {
+      document.getElementById("clearError").classList.remove("show");
+      document.getElementById("clearVerifyCode").value = "";
+      openModal("clearCompletedModal");
+    }
+
+    function submitClearCompleted(e) {
+      e.preventDefault();
+      const errEl = document.getElementById("clearError");
+      errEl.classList.remove("show");
+
+      if (document.getElementById("clearVerifyCode").value.trim() !== STAFF_PASSCODE) {
+        errEl.textContent = "รหัสยืนยันพนักงานไม่ถูกต้อง กรุณาลองใหม่";
+        errEl.classList.add("show");
+        return;
+      }
+
+      const today = getTodayDateStr();
+      saveBookings(loadBookings().filter(b => !(b.date === today && b.status === "completed")));
+      closeModal("clearCompletedModal");
+      renderAll();
+      showToast("ล้างรายการที่เสร็จสิ้นเรียบร้อยแล้ว");
+    }
+
+    updateClockAndPromoBanner();
+    renderAll();
+
+    setInterval(() => {
+      updateClockAndPromoBanner();
+      checkNotifications();
+    }, 15000);
+  </script>
+</body>
+</html>
